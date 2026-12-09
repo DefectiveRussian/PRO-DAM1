@@ -1,26 +1,26 @@
 package Guitarras;
 
 public class Guitarra {
-	public enum marca {Gibson, Stratocaster, Ibanez, Yamaha}
+	public enum Marca {Gibson, Stratocaster, Ibanez, Yamaha}
 	static int stock = 0;
 	String modelo;
 	double precio;
 	int numeroSerie;
 	boolean disponible;
-	private marca marca;
+	private Marca marca1;
 
 	public Guitarra() {
 		this.modelo = "Desconocido";
-		this.marca = marca.Gibson;
+		this.marca1 = Marca.Gibson;
 		this.precio = 0;
 		this.numeroSerie = 0;
 		this.disponible = false;
 		stock++;
 	}
 
-	public Guitarra(String model, marca brand, double price, int numeroSerie, boolean avail) {
+	public Guitarra(String model, Marca brand, double price, int numeroSerie, boolean avail) {
 		this.modelo = model;
-		this.marca = brand;
+		this.marca1 = brand;
 		this.precio = price;
 		this.numeroSerie = numeroSerie;
 		this.disponible = avail;
@@ -75,11 +75,11 @@ public class Guitarra {
 		this.disponible = disponible;
 	}
 
-	public marca getMarca() {
-		return marca;
+	public Marca getMarca() {
+		return marca1;
 	}
 
-	public void setMarca(marca marca) {
-		this.marca = marca;
+	public void setMarca(Marca marca) {
+		this.marca1 = marca;
 	}
 }

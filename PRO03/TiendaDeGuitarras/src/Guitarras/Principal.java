@@ -3,12 +3,12 @@ package Guitarras;
 public class Principal {
 	public static void main(String[] args) {
 		Guitarra git1 = new Guitarra();
-		Guitarra git2 = new Guitarra("XD67", Guitarra.marca.Yamaha, 1000, 2222222, true);
+		Guitarra git2 = new Guitarra("XD67", Guitarra.Marca.Yamaha, 1000, 2222222, true);
 
 		git1.setModelo("Grippy");
 		git1.setPrecio(2000);
 		git2.setPrecio(1200);
-		git2.setMarca(Guitarra.marca.Stratocaster);
+		git2.setMarca(Guitarra.Marca.Stratocaster);
 		System.out.printf("Stock: %d\n", Guitarra.getStock());
 		System.out.println("Guitarra 1:");
 		git1.getInfo();
