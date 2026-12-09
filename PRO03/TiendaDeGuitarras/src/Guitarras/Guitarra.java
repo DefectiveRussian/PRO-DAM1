@@ -26,8 +26,8 @@ public class Guitarra {
 		stock++;
 	}
 
-	public void tocar(Guitarra objGuitarra) {
-		System.out.printf("Soy una %s %s y sueno así de guay.", getMarca(), objGuitarra.modelo);
+	public void tocar() {
+		System.out.printf("Soy una %s %s y sueno así de guay.\n", getMarca(), getModelo());
 	}
 
 	public void getInfo() {
