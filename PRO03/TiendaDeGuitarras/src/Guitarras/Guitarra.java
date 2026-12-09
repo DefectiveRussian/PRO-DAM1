@@ -15,6 +15,7 @@ public class Guitarra {
 		this.precio = 0;
 		this.numeroSerie = 0;
 		this.disponible = false;
+		stock++;
 	}
 
 	public Guitarra(String model, marca brand, double price, int numeroSerie, boolean avail) {
@@ -31,11 +32,7 @@ public class Guitarra {
 	}
 
 	public void getInfo() {
-		System.out.printf("Modelo: %s\nMarca: %s\nPrecio: %.2f Euros\nNúmero de serie: %d\nDisponible: %s\n", getModelo(), getMarca(), getPrecio(), getNumeroSerie(), isDisponible());
-	}
-
-	public boolean estaDisponible(Guitarra objGuitarra) {
-		return objGuitarra.disponible;
+		System.out.printf("Modelo: %s\nMarca: %s\nPrecio: %.2f Euros\nNúmero de serie: %d\nDisponible: %s\n", getModelo(), getMarca(), getPrecio(), getNumeroSerie(), estaDisponible());
 	}
 
 	public static int getStock() {
@@ -70,7 +67,7 @@ public class Guitarra {
 		this.numeroSerie = numeroSerie;
 	}
 
-	public boolean isDisponible() {
+	public boolean estaDisponible() {
 		return disponible;
 	}
 
@@ -85,5 +82,4 @@ public class Guitarra {
 	public void setMarca(marca marca) {
 		this.marca = marca;
 	}
-	
 }
