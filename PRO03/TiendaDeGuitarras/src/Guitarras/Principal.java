@@ -8,6 +8,7 @@ public class Principal {
 		git1.setModelo("Grippy");
 		git1.setPrecio(2000);
 		git2.setPrecio(1200);
+		git2.setMarca(Guitarra.marca.Stratocaster);
 		System.out.printf("Stock: %d\n", Guitarra.getStock());
 		System.out.println("Guitarra 1:");
 		git1.getInfo();
