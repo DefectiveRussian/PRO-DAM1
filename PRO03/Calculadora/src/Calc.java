@@ -68,8 +68,6 @@ public class Calc {
 				}
 			} catch (InputMismatchException e) {
 				System.out.println("Error: Debe introducir un número");
-				opt = 0;
-				sc.next();
 			} catch (ArithmeticException e) {
 				System.out.println("Error: " + e.getMessage());
 			} catch (Exception e) {
