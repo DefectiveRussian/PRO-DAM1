@@ -16,12 +16,25 @@ public class Calc {
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
 		boolean loop = true;
-		try {
-			System.out.println("Introduzca su número deseado");
-			double n = sc.nextDouble();
-			while (loop) {
+		int opt;
+		boolean correcto = false;
+		double n = 0;
+
+		while (correcto == false) {
+			try {
+				System.out.println("Introduzca su número deseado");
+				n = sc.nextDouble();
+				correcto = true;
+			} catch (InputMismatchException e) {
+				System.out.println("Error: Debe introducir un número");
+				sc.next();
+			}
+		}
+
+		while (loop) {
+			try {
 				showMenu();
-				int opt = sc.nextInt();
+				opt = sc.nextInt();
 				switch (opt) {
 					case 1:
 						System.out.printf("Resultado: %.1f\n", Math.pow(n, 10));
@@ -38,6 +51,8 @@ public class Calc {
 						System.out.printf("Resultado: %d\n", Math.getExponent(n));
 						break;
 					case 5:
+						if (n <= 0)
+							throw new ArithmeticException("No se puede calcular raíz cuadrada de un círculo con un radio negativo");
 						System.out.printf("Resultado: %f\n", (Math.PI * Math.pow(n, 2)));
 						break;
 					case 6:
@@ -51,12 +66,15 @@ public class Calc {
 						System.out.println("Error: Opción incorrecta");
 						break;
 				}
+			} catch (InputMismatchException e) {
+				System.out.println("Error: Debe introducir un número");
+				opt = 0;
+				sc.next();
+			} catch (ArithmeticException e) {
+				System.out.println("Error: " + e.getMessage());
+			} catch (Exception e) {
+				System.out.println("Error: " + e.getMessage());
 			}
-		} catch (InputMismatchException e) {
-			System.out.println("Error: Debe introducir un número");
-		} catch (ArithmeticException e) {
-			System.out.println("Error: " + e.getMessage());
 		}
-
 	}
 }
